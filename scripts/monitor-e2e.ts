@@ -1,9 +1,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import * as sessions from '../src/session-manager.ts';
 import { executeSessionPrompt } from '../src/session-executor.ts';
 
-const directory = process.env.MONITOR_E2E_DIR || '/Users/manuelatravajo/Documents/agentcord-monitor-e2e';
+const directory = process.env.MONITOR_E2E_DIR || join(homedir(), 'agentcord-monitor-e2e');
 const projectName = process.env.MONITOR_E2E_PROJECT || 'agentcord-monitor-e2e';
 const sessionName = process.env.MONITOR_E2E_SESSION || 'monitor-e2e';
 const prompt = process.env.MONITOR_E2E_PROMPT || `Create a robust, difficult, hard-to-pass memory benchmark in this repository.

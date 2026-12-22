@@ -329,7 +329,7 @@ function discoverLocalSessions(): LocalSession[] {
       continue;
     }
 
-    // Decode project path: -Users-foo-bar → /Users/foo/bar → basename
+    // Decode project path: -Users-you-bar → /Users/you/bar → basename
     const decoded = projDir.replace(/^-/, '/').replace(/-/g, '/');
     const project = basename(decoded);
 
